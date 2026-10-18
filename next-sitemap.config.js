@@ -3,13 +3,13 @@ module.exports = {
   siteUrl: "https://browerinc.net",
   generateRobotsTxt: true,
   sitemapSize: 7000,
-  exclude: ["/admin/*", "/login", "/apple-icon.png", "/thank-you"],
+  exclude: ["/apple-icon.png", "/thank-you"],
   robotsTxtOptions: {
     policies: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/login", "/_next/"],
+        disallow: ["/_next/"],
       },
       // AI Search Bots — ALLOW (show content in AI search results)
       { userAgent: "OAI-SearchBot", allow: "/" },

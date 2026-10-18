@@ -4,7 +4,6 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CTABanner from "@/components/CTABanner";
 import { BLOG_POSTS } from "@/lib/blog";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getBlogIndexSchema, jsonLdString } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -24,37 +23,8 @@ interface UnifiedPost {
   author: string;
 }
 
-export default async function BlogPage() {
-  /* Fetch published Supabase posts */
-  let supabasePosts: UnifiedPost[] = [];
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data } = await supabase
-      .from("blog_posts")
-      .select("slug, title, excerpt, image_url, image_alt, author, created_at")
-      .eq("published", true)
-      .order("created_at", { ascending: false });
-
-    if (data) {
-      supabasePosts = data.map((p) => ({
-        slug: p.slug,
-        title: p.title,
-        excerpt: p.excerpt,
-        date: p.created_at,
-        image: p.image_url,
-        imageAlt: p.image_alt || p.title,
-        author: p.author,
-      }));
-    }
-  } catch {
-    /* Supabase unavailable — fall back to static posts only */
-  }
-
-  /* Merge static + Supabase, deduplicating by slug (Supabase wins) */
-  const supabaseSlugs = new Set(supabasePosts.map((p) => p.slug));
-  const staticPosts: UnifiedPost[] = BLOG_POSTS.filter(
-    (p) => !supabaseSlugs.has(p.slug)
-  ).map((p) => ({
+export default function BlogPage() {
+  const staticPosts: UnifiedPost[] = BLOG_POSTS.map((p) => ({
     slug: p.slug,
     title: p.title,
     excerpt: p.excerpt,
@@ -64,7 +34,7 @@ export default async function BlogPage() {
     author: "Troy Brower",
   }));
 
-  const allPosts = [...supabasePosts, ...staticPosts].sort(
+  const allPosts = staticPosts.sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 

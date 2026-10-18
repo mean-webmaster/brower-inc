@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CTABanner from "@/components/CTABanner";
 import PortfolioGallery from "@/components/PortfolioGallery";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { sanitizeHtml } from "@/lib/sanitize";
-import type { PortfolioImage, PortfolioItem } from "@/lib/supabase/types";
+import { PORTFOLIO_ITEMS } from "@/lib/portfolio";
 import { getCollectionPageSchema, jsonLdString } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -14,41 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
 };
 
-type ItemWithGallery = PortfolioItem & { gallery: PortfolioImage[] };
-
-export default async function PortfolioPage() {
-  let items: ItemWithGallery[] = [];
-
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data: rows } = await supabase
-      .from("portfolio_items")
-      .select("*")
-      .eq("published", true)
-      .order("created_at", { ascending: true });
-
-    if (rows && rows.length) {
-      const { data: images } = await supabase
-        .from("portfolio_images")
-        .select("*")
-        .in(
-          "portfolio_item_id",
-          rows.map((r) => r.id),
-        )
-        .order("sort_order", { ascending: true });
-
-      const byItem = new Map<string, PortfolioImage[]>();
-      (images ?? []).forEach((img) => {
-        const arr = byItem.get(img.portfolio_item_id) ?? [];
-        arr.push(img);
-        byItem.set(img.portfolio_item_id, arr);
-      });
-
-      items = rows.map((r) => ({ ...r, gallery: byItem.get(r.id) ?? [] }));
-    }
-  } catch {
-    /* Supabase unavailable — render the empty state below */
-  }
+export default function PortfolioPage() {
+  const items = PORTFOLIO_ITEMS;
 
   const portfolioPageSchema = getCollectionPageSchema({
     name: "Our Work — Brower Inc. Portfolio",
@@ -162,14 +127,11 @@ export default async function PortfolioPage() {
                   />
                 )}
 
-                {item.content && (
-                  <div
-                    className="prose prose-sm mt-6 max-w-none sm:prose-base sm:mt-8 prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-600 prose-p:leading-relaxed prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 prose-img:rounded-xl"
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeHtml(item.content),
-                    }}
-                  />
-                )}
+                {item.content?.map((para, i) => (
+                  <p key={i} className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">
+                    {para}
+                  </p>
+                ))}
 
                 {idx < items.length - 1 && (
                   <div className="mt-10 text-right sm:mt-12">

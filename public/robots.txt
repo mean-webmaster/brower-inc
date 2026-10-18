@@ -1,8 +1,6 @@
 # *
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /login
 Disallow: /_next/
 
 # OAI-SearchBot
