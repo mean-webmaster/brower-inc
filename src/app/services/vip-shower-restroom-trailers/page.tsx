@@ -47,31 +47,6 @@ const VIP_FAQS = [
 
 const NEW_TRAILERS = [
   {
-    id: "trailer-8-door-shower",
-    title: "New: 8-Door, 8-Station Shower Trailer",
-    blurb:
-      "Eight private showers, each with its own outside door and temperature control. Built for work crews, long-running jobsites, and multi-day events.",
-    image: IMAGES.trailer8DoorShower,
-    imageAlt: "Brower Inc. 8-door, 8-station shower trailer with Brower logo",
-    imageSize: { width: 2400, height: 982 },
-    floorPlan: IMAGES.trailer8DoorShowerFloorPlan,
-    floorPlanAlt:
-      "Floor plan of the Brower Inc. 8-door shower trailer showing eight private shower rooms with sinks, water heaters, and a 200-gallon fresh water tank",
-    floorPlanSize: { width: 2330, height: 1058 },
-    specs: [
-      ["Stations", "8"],
-      ["Doors", "8"],
-      ["Length | w/ Tongue", "28′ | 32′"],
-      ["Road Width | w/ Steps Down", "8′5″ | 10′5″"],
-      ["Ride Height | w/ AC", "10′5″ | 11′6″"],
-      ["Fresh Water", "200 gal"],
-      ["Wastewater", "1,100 gal"],
-      ["Weight", "12,500 lbs"],
-      ["Axle", "(2) 7,000 lb Torsion"],
-      ["Wheels", "16″ Aluminum"],
-    ],
-  },
-  {
     id: "trailer-4-station",
     title: "New: 4-Door, 4-Station Restroom Trailer",
     blurb:

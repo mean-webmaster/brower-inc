@@ -50,7 +50,6 @@ export interface IndustryData {
 const PHOTO = {
   handWash: { src: IMAGES.handWashingStation, alt: "Row of Brower Inc. portable hand washing stations" },
   ada: { src: IMAGES.adaRestroom, alt: "Brower Inc. ADA wheelchair-accessible portable restroom" },
-  trailer8: { src: IMAGES.trailer8DoorShower, alt: "Brower Inc. 8-door shower trailer" },
   trailer4: { src: IMAGES.trailer4Station, alt: "Brower Inc. 4-station restroom trailer" },
   vipVanity: { src: IMAGES.vipInteriorVanity, alt: "Vanity and private stalls inside a Brower Inc. VIP restroom trailer" },
   vipBathroom: { src: IMAGES.vipInteriorBathroom, alt: "Private bathroom with shower inside a Brower Inc. VIP trailer" },
@@ -162,7 +161,7 @@ export const INDUSTRIES: IndustryData[] = [
     imageAlt:
       "Two Brower Inc. portable restrooms and a service truck at a home construction site",
     icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
-    gallery: [PHOTO.handWash, PHOTO.ada, PHOTO.trailer8],
+    gallery: [PHOTO.handWash, PHOTO.ada, PHOTO.trailer4],
   },
 
   // ─────────────────────────────────────────────
@@ -343,7 +342,7 @@ export const INDUSTRIES: IndustryData[] = [
     imageAlt:
       "Brower Inc. portable restroom in an open field with wind turbines on the horizon",
     icon: "M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0 .628.134 1.227.377 1.767l-.377.377-3.172-3.172a1 1 0 00-1.414 0l-2.828 2.828a1 1 0 000 1.414l6.586 6.586a1 1 0 001.414 0l2.828-2.828a1 1 0 000-1.414L9.414 12.5",
-    gallery: [PHOTO.loadedTrailer, PHOTO.handWash, PHOTO.trailer8],
+    gallery: [PHOTO.loadedTrailer, PHOTO.handWash, PHOTO.trailer4],
   },
 
   // ─────────────────────────────────────────────
@@ -588,7 +587,7 @@ export const INDUSTRIES: IndustryData[] = [
     imageAlt:
       "Brower Inc. VIP shower and restroom trailer, side view",
     icon: "M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z",
-    gallery: [PHOTO.vipBathroom, PHOTO.vipShop, PHOTO.trailer8],
+    gallery: [PHOTO.vipBathroom, PHOTO.vipShop, PHOTO.trailer4],
   },
 
   // ─────────────────────────────────────────────
