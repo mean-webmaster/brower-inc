@@ -48,9 +48,8 @@ export const IMAGES = {
   vip3StationFloorPlan: `${IMG}/brower-inc-3-station-restroom-trailer-floor-plan-newkirk-ok.webp`,
   trailer4Station: `${IMG}/brower-inc-4-station-restroom-trailer-newkirk-ok.webp`,
   trailer4StationFloorPlan: `${IMG}/brower-inc-4-station-restroom-trailer-floor-plan-newkirk-ok.webp`,
-  trailer8DoorShower: `${IMG}/brower-inc-8-door-shower-trailer-newkirk-ok.webp`,
-  trailer8DoorShowerFloorPlan: `${IMG}/brower-inc-8-door-shower-trailer-floor-plan-newkirk-ok.webp`,
-  trailer8DoorShowerInterior: `${IMG}/brower-inc-8-door-shower-trailer-interior-newkirk-ok.webp`,
+  trailer8DoorRestroom: `${IMG}/brower-inc-8-door-restroom-trailer-newkirk-ok.webp`,
+  trailer8DoorRestroomFloorPlan: `${IMG}/brower-inc-8-door-restroom-trailer-floor-plan-newkirk-ok.webp`,
 
   // Hand Washing Stations
   handWashingStation: `${IMG}/brower-inc-hand-washing-station-warehouse-newkirk-ok.webp`,

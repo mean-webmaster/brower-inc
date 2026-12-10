@@ -152,10 +152,10 @@ export default function ServicesPage() {
                     <p className="mt-3 text-gray-600 leading-relaxed">
                       New:{" "}
                       <Link
-                        href="/services/vip-shower-restroom-trailers#trailer-4-station"
+                        href="/services/vip-shower-restroom-trailers#trailer-8-door-restroom"
                         className="font-semibold text-primary hover:underline"
                       >
-                        4-station restroom trailer
+                        8-door and 4-station restroom trailers
                       </Link>
                       .
                     </p>

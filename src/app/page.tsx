@@ -142,11 +142,19 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">New to the fleet</p>
-            <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">New 4-Station Restroom Trailer</h2>
+            <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">New Restroom Trailers</h2>
             <p className="mt-4 text-lg text-gray-600">Private stations, running water, and climate control for crews and events.</p>
           </div>
-          <div className="mx-auto mt-12 grid max-w-xl gap-8">
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
             {[
+              {
+                href: "/services/vip-shower-restroom-trailers#trailer-8-door-restroom",
+                image: IMAGES.trailer8DoorRestroom,
+                width: 2400,
+                height: 1340,
+                title: "8-Door, 8-Station Trailer",
+                stats: ["8 private restrooms", "Sink in every room", "28 ft"],
+              },
               {
                 href: "/services/vip-shower-restroom-trailers#trailer-4-station",
                 image: IMAGES.trailer4Station,

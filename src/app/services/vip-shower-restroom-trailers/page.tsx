@@ -47,6 +47,26 @@ const VIP_FAQS = [
 
 const NEW_TRAILERS = [
   {
+    id: "trailer-8-door-restroom",
+    title: "New: 8-Door, 8-Station Restroom Trailer",
+    blurb:
+      "Eight private restrooms, each with its own outside door and sink. Heated and air-conditioned, built for big crews and busy events.",
+    image: IMAGES.trailer8DoorRestroom,
+    imageAlt: "Brower Inc. 8-door, 8-station restroom trailer with Brower logo",
+    imageSize: { width: 2400, height: 1340 },
+    floorPlan: IMAGES.trailer8DoorRestroomFloorPlan,
+    floorPlanAlt:
+      "Floor plan of the Brower Inc. 8-door restroom trailer showing eight private restrooms, each with a toilet and sink, plus a heater, water heater, and 200-gallon fresh water tank",
+    floorPlanSize: { width: 2305, height: 1038 },
+    specs: [
+      ["Stations", "8"],
+      ["Doors", "8"],
+      ["Length", "28′"],
+      ["Width", "8′6″"],
+      ["Fresh Water", "200 gal"],
+    ],
+  },
+  {
     id: "trailer-4-station",
     title: "New: 4-Door, 4-Station Restroom Trailer",
     blurb:
